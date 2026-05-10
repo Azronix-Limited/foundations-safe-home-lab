@@ -1,0 +1,49 @@
+services:
+  victim-app:
+    build:
+      context: ./vulnerable-app
+    container_name: week01-victim-app
+    ports:
+      - "${VICTIM_APP_PORT:-3000}:3000"
+    environment:
+      APP_ENV: lab
+      LOG_LEVEL: info
+    volumes:
+      - ./vulnerable-app/logs:/app/logs
+    networks:
+      cyber-lab-network:
+        aliases:
+          - victim-app
+
+  attacker:
+    build:
+      context: ./docker/attacker
+    container_name: week01-attacker
+    tty: true
+    stdin_open: true
+    depends_on:
+      - victim-app
+    volumes:
+      - .:/workspace
+    networks:
+      cyber-lab-network:
+        aliases:
+          - attacker
+
+  monitor:
+    build:
+      context: ./docker/monitor
+    container_name: week01-monitor
+    volumes:
+      - ./vulnerable-app/logs:/logs
+      - ./detection-engineering/logs:/detection-logs
+    depends_on:
+      - victim-app
+    networks:
+      cyber-lab-network:
+        aliases:
+          - monitor
+
+networks:
+  cyber-lab-network:
+    driver: bridge

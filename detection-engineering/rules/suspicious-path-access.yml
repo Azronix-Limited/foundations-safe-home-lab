@@ -1,0 +1,29 @@
+title: Suspicious Path Access In Week 1 Lab
+id: week-01-suspicious-path-access
+status: experimental
+description: Detects requests to common sensitive paths inside the lab victim application.
+logsource:
+  product: webserver
+  service: lab-victim-app
+detection:
+  selection:
+    path:
+      - "/admin"
+      - "/backup"
+      - "/config"
+      - "/.env"
+      - "/debug"
+  condition: selection
+fields:
+  - timestamp
+  - source_ip
+  - method
+  - path
+  - status
+  - user_agent
+falsepositives:
+  - Expected lab testing
+level: low
+tags:
+  - attack.discovery
+  - attack.t1595

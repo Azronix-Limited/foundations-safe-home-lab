@@ -1,0 +1,12 @@
+{
+  "name": "week-01-victim-app",
+  "version": "1.0.0",
+  "description": "Victim machine web application for Week 1 safe cybersecurity lab",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
