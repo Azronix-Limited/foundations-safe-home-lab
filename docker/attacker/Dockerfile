@@ -1,8 +1,5 @@
 FROM kalilinux/kali-rolling
 
-# This container is the attacker machine.
-# It includes basic Linux and security tools for safe testing inside the lab only.
-
 RUN apt-get update && apt-get install -y \
     bash \
     curl \

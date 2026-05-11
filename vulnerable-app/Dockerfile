@@ -1,8 +1,5 @@
 FROM node:20-alpine
 
-# This container is the victim machine.
-# It runs a small web app that receives requests and writes security-relevant logs.
-
 WORKDIR /app
 
 COPY package*.json ./

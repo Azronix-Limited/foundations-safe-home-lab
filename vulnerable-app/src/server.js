@@ -32,7 +32,7 @@ app.use((req, res, next) => {
 
 app.get("/", (req, res) => {
   res.json({
-    lab: "Week 1 Safe Home Cybersecurity Lab",
+    lab: "Foundations Safe Home Cybersecurity Lab",
     role: "victim machine",
     status: "running",
     message: "Victim application is reachable"
@@ -49,7 +49,7 @@ app.get("/health", (req, res) => {
 app.get("/login", (req, res) => {
   res.json({
     message: "Login page placeholder",
-    warning: "This is intentionally simple for Week 1"
+    warning: "This is intentionally simple for a foundational lab"
   });
 });
 

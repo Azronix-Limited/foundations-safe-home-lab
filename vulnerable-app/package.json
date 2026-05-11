@@ -1,7 +1,7 @@
 {
-  "name": "week-01-victim-app",
+  "name": "foundations-safe-home-victim-app",
   "version": "1.0.0",
-  "description": "Victim machine web application for Week 1 safe cybersecurity lab",
+  "description": "Victim machine web application for the foundations safe home cybersecurity lab",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"

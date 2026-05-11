@@ -2,7 +2,7 @@ services:
   victim-app:
     build:
       context: ./vulnerable-app
-    container_name: week01-victim-app
+    container_name: foundations-victim-app
     ports:
       - "${VICTIM_APP_PORT:-3000}:3000"
     environment:
@@ -18,7 +18,7 @@ services:
   attacker:
     build:
       context: ./docker/attacker
-    container_name: week01-attacker
+    container_name: foundations-attacker
     tty: true
     stdin_open: true
     depends_on:
@@ -33,7 +33,7 @@ services:
   monitor:
     build:
       context: ./docker/monitor
-    container_name: week01-monitor
+    container_name: foundations-monitor
     volumes:
       - ./vulnerable-app/logs:/logs
       - ./detection-engineering/logs:/detection-logs

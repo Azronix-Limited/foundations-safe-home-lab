@@ -1,5 +1,5 @@
 #!/bin/bash
 set -e
 
-echo "[*] Starting Week 1 cybersecurity lab..."
+echo "[*] Starting foundations safe home cybersecurity lab..."
 docker compose up --build

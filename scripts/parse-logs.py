@@ -4,7 +4,15 @@ from pathlib import Path
 
 LOG_FILE = Path("vulnerable-app/logs/access.log")
 
-suspicious_paths = ["/admin", "/backup", "/config", "/.env", "/debug", "/server-status", "/phpinfo"]
+SUSPICIOUS_PATHS = {
+    "/admin",
+    "/backup",
+    "/config",
+    "/.env",
+    "/debug",
+    "/server-status",
+    "/phpinfo",
+}
 
 if not LOG_FILE.exists():
     print("No log file found yet.")
@@ -22,7 +30,7 @@ path_counter = Counter(event["path"] for event in events)
 status_counter = Counter(event["status"] for event in events)
 suspicious_events = [
     event for event in events
-    if event.get("path") in suspicious_paths
+    if event.get("path") in SUSPICIOUS_PATHS
 ]
 
 print("\n=== Lab Log Summary ===")
